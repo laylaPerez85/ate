@@ -9,13 +9,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.tokera.ate.annotations.YamlTag;
 import com.tokera.ate.delegates.AteDelegate;
 import com.tokera.ate.dto.msg.MessagePrivateKeyDto;
-import com.tokera.ate.units.Alias;
-import com.tokera.ate.units.Claim;
 
 import javax.enterprise.context.Dependent;
-import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Pattern;
-import javax.validation.constraints.Size;
 
 /**
  * Represents a signing key with a seed that was used to generate it which makes it easier to share
