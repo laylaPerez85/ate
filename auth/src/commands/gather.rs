@@ -6,7 +6,7 @@ use ate::prelude::*;
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct GatherRequest
 {
-    pub session: AteSession,
+    pub session: AteSessionInner,
     pub group: String,
 }
 
@@ -16,7 +16,7 @@ pub struct GatherResponse
     pub group_name: String,
     pub gid: u32,
     pub group_key: PrimaryKey,
-    pub authority: AteSession
+    pub authority: AteSessionGroup
 }
 
 #[derive(Debug, Serialize, Deserialize, Clone)]

@@ -38,9 +38,9 @@ error_chain! {
             description("login failed as the account is not yet verified")
             display("login failed for {} as the account is not yet verified", username)
         }
-        WrongPasswordOrCode {
-            description("login failed due to an incorrect password or authentication code")
-            display("login failed due to an incorrect password or authentication code")
+        WrongPassword {
+            description("login failed due to an incorrect password")
+            display("login failed due to an incorrect password")
         }
         InternalError(code: u16) {
             description("login failed as the server experienced an internal error")
@@ -65,7 +65,7 @@ for LoginError {
             LoginFailed::NoMasterKey => LoginErrorKind::NoMasterKey.into(),
             LoginFailed::Unverified(username) => LoginErrorKind::Unverified(username).into(),
             LoginFailed::UserNotFound(username) => LoginErrorKind::NotFound(username).into(),
-            LoginFailed::WrongPasswordOrCode => LoginErrorKind::WrongPasswordOrCode.into(),
+            LoginFailed::WrongPassword => LoginErrorKind::WrongPassword.into(),
             LoginFailed::InternalError(code) => LoginErrorKind::InternalError(code).into(),
         }
     }
