@@ -18,6 +18,7 @@ pub struct CreateUserResponse
     pub key: PrimaryKey,
     pub qr_code: String,
     pub qr_secret: String,
+    pub recovery_code: String,
     pub authority: AteSessionUser,
     pub message_of_the_day: Option<String>,
 }
