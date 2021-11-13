@@ -25,7 +25,7 @@ impl WebCommand
     }
 
     pub fn deserialize(input: &str) -> io::Result<WebCommand> {
-        let input = base64::decode(input)
+        let input = base64::decode(input.trim())
             .map_err(|err| io::Error::new(io::ErrorKind::Other, format!("failed to decode base64 string - {}", err)))?;
         Ok(bincode::deserialize(&input[..])
             .map_err(|err| io::Error::new(io::ErrorKind::Other, format!("failed to deserialize from bincode bytes - {}", err)))?)
