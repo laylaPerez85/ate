@@ -316,4 +316,11 @@ for MessageProtocol
             return Ok(bytes);
         }
     }
+
+    async fn send_close(
+        &mut self,
+        _tx: &mut StreamTxInner,
+    ) -> std::io::Result<()> {
+        Ok(())
+    }
 }
